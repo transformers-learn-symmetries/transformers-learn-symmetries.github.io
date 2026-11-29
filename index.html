@@ -3,209 +3,113 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  
+
   <!-- Primary Meta Tags -->
-  <!-- TODO: Replace with your paper title and author names -->
-  <meta name="title" content="How Do Transformers Learn to Represent Symmetries? -  Eduardo Santos-Escriche, Valerie Engelmayer, Ya-Wei Eileen Lin, Stefanie Jegelka">
-  <!-- TODO: Write a compelling 150-160 character description of your research -->
-  <meta name="description" content="BRIEF_DESCRIPTION_OF_YOUR_RESEARCH_CONTRIBUTION_AND_FINDINGS">
-  <!-- TODO: Add 5-10 relevant keywords for your research area -->
-  <meta name="keywords" content="KEYWORD1, KEYWORD2, KEYWORD3, machine learning, computer vision, AI">
-  <!-- TODO: List all authors -->
-  <meta name="author" content="Eduardo Santos-Escriche, Valerie Engelmayer">
+  <meta name="title" content="How Do Transformers Learn to Represent Symmetries? - Eduardo Santos-Escriche, Valerie Engelmayer, Ya-Wei Eileen Lin, Stefanie Jegelka">
+  <meta name="description" content="We study the ability of a vanilla Transformer to learn various symmetries through finite data augmentation for point clouds, and identify interpretable mechanisms that induce invariance.">
+  <meta name="keywords" content="Transformers, symmetry, invariance, equivariance, data augmentation, geometric deep learning, point clouds, mechanistic interpretability, angle-preserving symmetries, NeurIPS">
+  <meta name="author" content="Eduardo Santos-Escriche, Valerie Engelmayer, Ya-Wei Eileen Lin, Stefanie Jegelka">
   <meta name="robots" content="index, follow">
   <meta name="language" content="English">
-  
+
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="article">
-  <!-- TODO: Replace with your institution or lab name -->
-  <!-- 
-  <meta property="og:site_name" content="INSTITUTION_OR_LAB_NAME">
-  -->
-  <!-- TODO: Same as paper title above -->
+  <meta property="og:site_name" content="Technical University of Munich, Munich Center for Machine Learning">
   <meta property="og:title" content="How Do Transformers Learn to Represent Symmetries?">
-  <!-- TODO: Same as description above -->
-  <!-- 
-  <meta property="og:description" content="BRIEF_DESCRIPTION_OF_YOUR_RESEARCH_CONTRIBUTION_AND_FINDINGS">
-  -->
-  <!-- TODO: Replace with your actual website URL -->
-  <!-- 
-  <meta property="og:url" content="https://YOUR_DOMAIN.com/YOUR_PROJECT_PAGE">
-  -->
-  <!-- TODO: Create a 1200x630px preview image and update path -->
-  <!-- 
-  <meta property="og:image" content="https://YOUR_DOMAIN.com/static/images/social_preview.png">
-  -->
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="How Do Transformers Learn to Represent Symmetries? - Research Preview">
-  <meta property="article:published_time" content="2024-01-01T00:00:00.000Z">
+  <meta property="og:description" content="We study the ability of a vanilla Transformer to learn various symmetries through finite data augmentation for point clouds, and identify interpretable mechanisms that induce invariance.">
+  <meta property="og:url" content="https://transformers-learn-symmetries.github.io/">
+  <meta property="og:image" content="https://transformers-learn-symmetries.github.io/static/images/figs/teaser.png">
+  <meta property="og:image:alt" content="How Do Transformers Learn to Represent Symmetries? - Overview of our study and main findings">
   <meta property="article:author" content="Eduardo Santos-Escriche">
+  <meta property="article:author" content="Valerie Engelmayer">
+  <meta property="article:author" content="Ya-Wei Eileen Lin">
+  <meta property="article:author" content="Stefanie Jegelka">
   <meta property="article:section" content="Research">
-  <meta property="article:tag" content="KEYWORD1">
-  <meta property="article:tag" content="KEYWORD2">
+  <meta property="article:tag" content="Transformers">
+  <meta property="article:tag" content="Symmetry">
+  <meta property="article:tag" content="Data augmentation">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
-  <!-- TODO: Replace with your lab/institution Twitter handle -->
-  <meta name="twitter:site" content="@YOUR_TWITTER_HANDLE">
-  <!-- TODO: Replace with first author's Twitter handle -->
   <meta name="twitter:creator" content="@sanesedu">
-  <!-- TODO: Same as paper title above -->
   <meta name="twitter:title" content="How Do Transformers Learn to Represent Symmetries?">
-  <!-- TODO: Same as description above -->
-  <meta name="twitter:description" content="BRIEF_DESCRIPTION_OF_YOUR_RESEARCH_CONTRIBUTION_AND_FINDINGS">
-  <!-- TODO: Same as social preview image above -->
-  <meta name="twitter:image" content="https://YOUR_DOMAIN.com/static/images/social_preview.png">
-  <meta name="twitter:image:alt" content="How Do Transformers Learn to Represent Symmetries? - Research Preview">
+  <meta name="twitter:description" content="We study the ability of a vanilla Transformer to learn various symmetries through finite data augmentation for point clouds, and identify interpretable mechanisms that induce invariance.">
+  <meta name="twitter:image" content="https://transformers-learn-symmetries.github.io/static/images/figs/teaser.png">
+  <meta name="twitter:image:alt" content="How Do Transformers Learn to Represent Symmetries? - Overview of our study and main findings">
 
   <!-- Academic/Research Specific -->
   <meta name="citation_title" content="How Do Transformers Learn to Represent Symmetries?">
   <meta name="citation_author" content="Santos-Escriche, Eduardo">
   <meta name="citation_author" content="Engelmayer, Valerie">
+  <meta name="citation_author" content="Lin, Ya-Wei Eileen">
+  <meta name="citation_author" content="Jegelka, Stefanie">
   <meta name="citation_publication_date" content="2026">
-  <meta name="citation_conference_title" content="NeurIPS">
-  <meta name="citation_pdf_url" content="https://YOUR_DOMAIN.com/static/pdfs/paper.pdf">
-  
-  <!-- Additional SEO -->
-  <meta name="theme-color" content="#2563eb">
-  <meta name="msapplication-TileColor" content="#2563eb">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  
+  <meta name="citation_conference_title" content="The Fortieth Annual Conference on Neural Information Processing Systems">
+  <meta name="citation_pdf_url" content="https://openreview.net/pdf?id=nBGsp2c8X6">
+
+  <meta name="theme-color" content="#0065bd">
+
+  <title>How Do Transformers Learn to Represent Symmetries? | NeurIPS 2026</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
+  <link rel="apple-touch-icon" href="static/images/apple-touch-icon.png">
+
   <!-- Preconnect for performance -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://ajax.googleapis.com">
-  <link rel="preconnect" href="https://documentcloud.adobe.com">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
 
-
-  <!-- TODO: Replace with your paper title and authors -->
-  <title>How Do Transformers Learn to Represent Symmetries? - Eduardo Santos-Escriche, Valerie Engelmayer, Ya-Wei Eileen Lin, Stefanie Jegelka | Academic Research</title>
-  
-  <!-- Favicon and App Icons -->
-  <!-- 
-  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
-  <link rel="apple-touch-icon" href="static/images/favicon.ico">
-  -->
-  
-  <!-- Critical CSS - Load synchronously -->
+  <!-- Critical CSS -->
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/index.css">
-  
-  <!-- Non-critical CSS - Load asynchronously -->
-  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+
+  <!-- Non-critical CSS -->
   <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  
-  <!-- Fallback for browsers that don't support preload -->
   <noscript>
-    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
-    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
     <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   </noscript>
-  
-  <!-- Fonts - Optimized loading -->
+
+  <!-- Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- Defer non-critical JavaScript -->
-  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
+
+  <!-- KaTeX for math rendering -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+
+  <!-- Scripts -->
   <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script defer src="static/js/bulma-carousel.min.js"></script>
-  <script defer src="static/js/bulma-slider.min.js"></script>
   <script defer src="static/js/index.js"></script>
-  
+
   <!-- Structured Data for Academic Papers -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ScholarlyArticle",
     "headline": "How Do Transformers Learn to Represent Symmetries?",
-    "description": " We explore the mechanisms that transformers learn in order to become invariant to common angle-preserving symmetries through limited data augmentation.",
+    "description": "We study the ability of a vanilla Transformer to learn various symmetries through finite data augmentation for point clouds, and identify interpretable mechanisms that induce invariance.",
     "author": [
-      {
-        "@type": "Person",
-        "name": "Eduardo Santos-Escriche",
-        "affiliation": {
-          "@type": "Organization",
-          "name": "Technical University of Munich, Munich Center for Machine Learning"
-        }
-      },
-      {
-        "@type": "Person",
-        "name": "Valerie Engelmayer",
-        "affiliation": {
-          "@type": "Organization",
-          "name": "Technical University of Munich, Munich Center for Machine Learning"
-        }
-      },
-      {
-        "@type": "Person",
-        "name": "Ya-Wei Eileen Lin",
-        "affiliation": {
-          "@type": "Organization",
-          "name": "Technical University of Munich, Munich Center for Machine Learning"
-        }
-      },
-      {
-        "@type": "Person",
-        "name": "Stefanie Jegelka",
-        "affiliation": {
-          "@type": "Organization",
-          "name": "Technical University of Munich, Munich Center for Machine Learning, Munich Data Science Institute"
-        }
-      }
+      {"@type": "Person", "name": "Eduardo Santos-Escriche", "affiliation": {"@type": "Organization", "name": "Technical University of Munich, Munich Center for Machine Learning"}},
+      {"@type": "Person", "name": "Valerie Engelmayer", "affiliation": {"@type": "Organization", "name": "Technical University of Munich, Munich Center for Machine Learning"}},
+      {"@type": "Person", "name": "Ya-Wei Eileen Lin", "affiliation": {"@type": "Organization", "name": "Technical University of Munich, Munich Center for Machine Learning"}},
+      {"@type": "Person", "name": "Stefanie Jegelka", "affiliation": {"@type": "Organization", "name": "Technical University of Munich, Munich Center for Machine Learning, Munich Data Science Institute"}}
     ],
-    "datePublished": "2024-01-01",
-    "publisher": {
-      "@type": "Organization",
-      "name": "CONFERENCE_OR_JOURNAL_NAME"
-    },
-    "url": "https://YOUR_DOMAIN.com/YOUR_PROJECT_PAGE",
-    "image": "https://YOUR_DOMAIN.com/static/images/social_preview.png",
-    "keywords": ["KEYWORD1", "KEYWORD2", "KEYWORD3", "machine learning", "computer vision"],
-    "abstract": "FULL_ABSTRACT_TEXT_HERE",
-    "citation": "BIBTEX_CITATION_HERE",
+    "datePublished": "2026",
+    "publisher": {"@type": "Organization", "name": "The Fortieth Annual Conference on Neural Information Processing Systems (NeurIPS 2026)"},
+    "url": "https://transformers-learn-symmetries.github.io/",
+    "image": "https://transformers-learn-symmetries.github.io/static/images/figs/teaser.png",
+    "keywords": ["Transformers", "symmetry", "invariance", "equivariance", "data augmentation", "point clouds"],
+    "abstract": "Training Transformer-based architectures with finite data augmentation has become an increasingly popular approach in geometric machine learning. Despite its empirical success, the interplay between the Transformer architecture, invariance to different symmetries, and augmentation budgets remains underexplored. In this paper, we study the ability of a vanilla Transformer to learn various symmetries through finite data augmentation for point cloud datasets. We identify an ordering of increasing learnability across the following symmetry groups: (i) non-angle-preserving symmetries, (ii) angle-preserving symmetries, and (iii) base angle-preserving subgroups, such as translation, rotation, and scale. For the base angle-preserving groups, we further investigate the Transformer's extrapolation behavior and conduct a structural analysis of the trained models, allowing us to identify interpretable mechanisms that induce invariance. Finally, we extend our analysis to equivariant functions and show that the detected mechanisms for approximate invariance can also provide a key building block for learned equivariance.",
     "isAccessibleForFree": true,
-    "license": "https://creativecommons.org/licenses/by/4.0/",
-    "mainEntity": {
-      "@type": "WebPage",
-      "@id": "https://YOUR_DOMAIN.com/YOUR_PROJECT_PAGE"
-    },
-    "about": [
-      {
-        "@type": "Thing",
-        "name": "RESEARCH_AREA_1"
-      },
-      {
-        "@type": "Thing", 
-        "name": "RESEARCH_AREA_2"
-      }
-    ]
-  }
-  </script>
-  
-  <!-- Website/Organization Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "INSTITUTION_OR_LAB_NAME",
-    "url": "https://YOUR_INSTITUTION_WEBSITE.com",
-    "logo": "https://YOUR_DOMAIN.com/static/images/favicon.ico",
-    "sameAs": [
-      "https://twitter.com/YOUR_TWITTER_HANDLE",
-      "https://github.com/YOUR_GITHUB_USERNAME"
-    ]
+    "sameAs": ["https://openreview.net/forum?id=nBGsp2c8X6", "https://arxiv.org/abs/2610.10305"]
   }
   </script>
 </head>
 <body>
-
 
   <!-- Scroll to Top Button -->
   <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
@@ -227,103 +131,67 @@
         </button>
       </div>
       <div class="works-list">
-        <!-- TODO: Replace with your lab's related works -->
         <a href="https://arxiv.org/abs/2506.03914v3" class="work-item" target="_blank">
           <div class="work-info">
-            <!-- TODO: Replace with actual paper title -->
             <h5>LieAugmenter: Equivariant Learning by Discovering Symmetries with Learnable Augmentations</h5>
-            <!-- TODO: Replace with brief description -->
-            <p>We present an end-to-end framework for soft equivariance that provides learnable task-safe augmentation.</p> 
-            <!-- TODO: Replace with venue and year -->
+            <p>We present an end-to-end framework for soft equivariance that provides learnable task-safe augmentation.</p>
             <span class="work-venue">arXiv</span>
           </div>
           <i class="fas fa-external-link-alt"></i>
         </a>
-        <!-- TODO: Add more related works or remove extra items -->
-        <!-- 
-        <a href="https://arxiv.org/abs/PAPER_ID_2" class="work-item" target="_blank">
-          <div class="work-info">
-            <h5>Paper Title 2</h5>
-            <p>Brief description of the work and its main contribution.</p>
-            <span class="work-venue">Conference/Journal 2023</span>
-          </div>
-          <i class="fas fa-external-link-alt"></i>
-        </a>
-        <a href="https://arxiv.org/abs/PAPER_ID_3" class="work-item" target="_blank">
-          <div class="work-info">
-            <h5>Paper Title 3</h5>
-            <p>Brief description of the work and its main contribution.</p>
-            <span class="work-venue">Conference/Journal 2023</span>
-          </div>
-          <i class="fas fa-external-link-alt"></i>
-        </a>
-        -->
       </div>
     </div>
   </div>
 
   <main id="main-content">
+
+  <!-- ============================ HERO ============================ -->
   <section class="hero">
     <div class="hero-body">
       <div class="container is-max-desktop">
         <div class="columns is-centered">
           <div class="column has-text-centered">
-            <h1 class="title" style="color:red">This page is under construction.</h2>
-            <!-- TODO: Replace with your paper title -->
+            <span class="venue-badge"><i class="fas fa-award"></i> NeurIPS 2026</span>
             <h1 class="title is-1 publication-title">How Do Transformers Learn to Represent Symmetries?</h1>
             <div class="is-size-5 publication-authors">
-              <!-- TODO: Replace with your paper authors and their personal links -->
               <span class="author-block">
-                <a href="https://sanesedu.github.io/" target="_blank">Eduardo Santos-Escriche</a><sup>* 1,2</sup>,</span>
-                <span class="author-block">
-                  <a href="https://scholar.google.com/citations?user=vyJzNa4AAAAJ&hl=en&oi=ao" target="_blank">Valerie Engelmayer</a><sup>* 1,2</sup>,</span>
-                  <span class="author-block">
-                    <a href="https://www.ya-wei-eileen-lin.com/" target="_blank">Ya-Wei Eileen Lin</a><sup>1,2</sup>,
-                  </span>
-                  <span class="author-block">
-                    <a href="https://people.csail.mit.edu/stefje/" target="_blank">Stefanie Jegelka</a><sup>1,2,3</sup>
-                  </span>
-                  </div>
+                <a href="https://sanesedu.github.io/" target="_blank">Eduardo Santos-Escriche</a><sup>*1,2</sup>,</span>
+              <span class="author-block">
+                <a href="https://scholar.google.com/citations?user=vyJzNa4AAAAJ&hl=en&oi=ao" target="_blank">Valerie Engelmayer</a><sup>*1,2</sup>,</span>
+              <span class="author-block">
+                <a href="https://www.ya-wei-eileen-lin.com/" target="_blank">Ya-Wei Eileen Lin</a><sup>1,2</sup>,</span>
+              <span class="author-block">
+                <a href="https://people.csail.mit.edu/stefje/" target="_blank">Stefanie Jegelka</a><sup>1,2,3</sup></span>
+            </div>
 
-                  <div class="is-size-6 publication-authors">
-                    <!-- TODO: Replace with your institution and conference/journal info -->
-                    <span class="author-block"><sup>1 </sup>Technical University of Munich, <sup>2 </sup>Munich Center for Machine Learning, <sup>3 </sup>Massachusetts Institute of Technology<br><b>NeurIPS 2026</b></span>
-                    <!-- TODO: Remove this line if no equal contribution -->
-                    <span class="eql-cntrb"><small><br><sup>*</sup>Indicates Equal Contribution</small></span>
-                  </div>
+            <div class="is-size-6 publication-authors">
+              <span class="author-block"><sup>1</sup>Technical University of Munich&nbsp;&nbsp;<sup>2</sup>Munich Center for Machine Learning&nbsp;&nbsp;<sup>3</sup>Munich Data Science Institute</span>
+              <span class="eql-cntrb"><small><br><sup>*</sup>Indicates Equal Contribution</small></span>
+            </div>
 
-                  <div class="column has-text-centered">
-                    <div class="publication-links">
-                         <!-- TODO: Update with your arXiv paper ID -->
-                      <span class="link-block">
-                        <a href="https://arxiv.org/abs/2610.10305" target="_blank"
-                        class="external-link button is-normal is-rounded is-dark">
-                        <span class="icon">
-                          <i class="fas fa-file-pdf"></i>
-                        </span>
-                        <span>Paper</span>
-                      </a>
-                    </span>
-
-                  <!-- TODO: Replace with your GitHub repository URL -->
-                  <span class="link-block">
-                    <a href="https://github.com/valerie-engel/transformers_learn_symmetries" target="_blank"
-                    class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="fab fa-github"></i>
-                    </span>
-                    <span>Code</span>
-                  </a>
-                </span>
-
-                <!-- TODO: Update with your arXiv paper ID -->
-                <span class="link-block">
-                  <a href="https://arxiv.org/abs/2610.10305" target="_blank"
-                  class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                    <i class="ai ai-arxiv"></i>
-                  </span>
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="https://openreview.net/pdf?id=nBGsp2c8X6" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://github.com/valerie-engel/transformers_learn_symmetries" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>Code</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2610.10305" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="ai ai-arxiv"></i></span>
                   <span>arXiv</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="#BibTeX" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-quote-right"></i></span>
+                  <span>BibTeX</span>
                 </a>
               </span>
             </div>
@@ -331,95 +199,438 @@
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-
-<!-- Teaser video-->
-<section class="hero teaser">
-  <div class="container is-max-desktop">
-    <div class="hero-body">
-    <img src="static/images/teaser_colorful.png" alt="Overview of our study and main findings." loading="lazy"/>
-      <!-- TODO: Replace with your video description -->
-      <h2 class="subtitle has-text-centered">
-        <b>Overview of our study and main findings.</b>
-    Under finite data augmentation, vanilla Transformers learn invariance more efficiently for angle-preserving symmetries, especially their base groups, than for non-angle-preserving transformations. For these base symmetries, we identify <i>interpretable mechanisms</i> underlying the learned approximate invariance in the trained models.
-      </h2>
+  <!-- ============================ SECTION NAV ============================ -->
+  <nav class="toc-nav" aria-label="Page sections">
+    <div class="toc-inner">
+      <a href="#overview">Overview</a>
+      <a href="#symmetries">Symmetries</a>
+      <a href="#learnability">Learnability</a>
+      <a href="#extrapolation">Extrapolation</a>
+      <a href="#mechanisms">Mechanisms</a>
+      <a href="#equivariance">Equivariance</a>
+      <a href="#conclusions">Conclusions</a>
+      <a href="#BibTeX">Citation</a>
     </div>
-  </div>
-</section>
-<!-- End teaser video -->
+  </nav>
 
-<!-- Paper abstract -->
-<section class="section hero is-light">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Abstract</h2>
-        <div class="content has-text-justified">
-          <!-- TODO: Replace with your paper abstract -->
-          <p>
-          Training Transformer-based architectures with finite data augmentation has become an increasingly popular approach in geometric machine learning.  Despite its empirical success, the interplay between the Transformer architecture, invariance to different symmetries, and augmentation budgets remains underexplored.  In this paper, we study the ability of a vanilla Transformer to learn various symmetries through finite data augmentation for point cloud datasets.  We identify an ordering of increasing <i>learnability</i> across the following symmetry groups: <i>(i)</i> non-angle-preserving symmetries,  <i>(ii)</i> angle-preserving symmetries, and <i>(iii)</i> base angle-preserving subgroups, such as translation, rotation, and scale. For the base angle-preserving groups, we further investigate the Transformer's extrapolation behavior and conduct a structural analysis of the trained models, allowing us to identify interpretable mechanisms that induce invariance.  Finally, we extend our analysis to equivariant functions and show that the detected mechanisms for approximate invariance can also provide a key building block for learned equivariance.
-          </p>
+  <!-- ============================ TEASER ============================ -->
+  <section class="section teaser" id="overview">
+    <div class="container is-max-desktop">
+      <figure class="figure-block figure-hero">
+        <img src="static/images/figs/teaser.png" alt="Overview of our study and main findings: a learnability pyramid of symmetry groups and the mechanisms behind learned invariance." loading="eager" class="zoomable"/>
+        <figcaption class="fig-caption">
+          <b>Figure 1.</b> Under finite data augmentation, vanilla Transformers learn angle-preserving symmetries, especially their base groups, more efficiently than non-angle-preserving ones. For the base groups, we identify <i>interpretable mechanisms</i> behind the learned invariance.
+        </figcaption>
+      </figure>
+
+      <!-- Contributions -->
+      <div class="contrib-grid">
+        <div class="contrib-card">
+          <div class="contrib-icon"><i class="fas fa-layer-group"></i></div>
+          <h3>A learnability hierarchy</h3>
+          <p>Transformers have a special affinity for angle-preserving symmetries, and in particular for the <i>base groups</i>: translation, rotation and scale.</p>
+        </div>
+        <div class="contrib-card">
+          <div class="contrib-icon"><i class="fas fa-expand-arrows-alt"></i></div>
+          <h3>Extrapolation</h3>
+          <p>The learned invariance extends to transformation ranges that were never seen during training.</p>
+        </div>
+        <div class="contrib-card">
+          <div class="contrib-icon"><i class="fas fa-search"></i></div>
+          <h3>Interpretable mechanisms</h3>
+          <p>We uncover the mechanism behind each base symmetry and connect it to invariant theory.</p>
+        </div>
+        <div class="contrib-card">
+          <div class="contrib-icon"><i class="fas fa-project-diagram"></i></div>
+          <h3>Towards equivariance</h3>
+          <p>The same mechanisms provide key building blocks for learning equivariance.</p>
         </div>
       </div>
     </div>
-  </div>
-</section>
-<!-- End paper abstract -->
+  </section>
 
-
-<!-- Image carousel -->
-<section class="hero is-small">
-  <div class="hero-body">
-    <div class="container">
-      <div id="results-carousel" class="carousel results-carousel">
-       <div class="item">
-        <!-- TODO: Replace with your research result images -->
-        <img src="static/images/rotation.png" alt="Rotation mechanism" loading="lazy"/>
-        <!-- TODO: Replace with description of this result -->
-        <h2 class="subtitle has-text-centered">
-            Attention maps of a full Transformer trained on ModelNet10 augmented with 16 rotational augmentations per sample remain highly stable across augmentations. Examples of the first 8x8 attention scores. Rows correspond to different samples, and columns correspond to rotations by the indicated angles.
-        </h2>
-      </div>
-      <div class="item">
-        <!-- Your image here -->
-        <img src="static/images/translation.png" alt="Translation mechanism" loading="lazy"/>
-        <h2 class="subtitle has-text-centered">
-            Results for the first block of a full Transformer trained on ModelNet10 with 16 translation augmentations per sample. Each row shows the first 8x8 attention scores of a sample and four of its translated augmentations spanning the training range. A translation coefficient of, e.g., 2 means the points are shifted by 2 in the positive direction for each axis. Samples from the same orbit often focus their attention on the same landmark point.
-        </h2>
-      </div>
-      <div class="item">
-        <!-- Your image here -->
-        <img src="static/images/scale.png" alt="Scale mechanism" loading="lazy"/>
-        <h2 class="subtitle has-text-centered">
-        Mechanism indicators for the second block of a Transformer trained on ModelNet10 with 16 scale augmentations. Attention maps are mostly invariant under scalings. Rows correspond to different samples. 
-       </h2>
-     </div>
-  </div>
-</div>
-</div>
-</section>
-<!-- End image carousel -->
-
-<!-- Paper poster -->
-<!--
-<section class="hero is-small is-light">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title">Poster</h2>
-
-      <iframe  src="static/pdfs/sample.pdf" width="100%" height="550">
-          </iframe>
-        
+  <!-- ============================ ABSTRACT ============================ -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+            Training Transformer-based architectures with finite data augmentation has become an increasingly popular approach in geometric machine learning. Despite its empirical success, the interplay between the Transformer architecture, invariance to different symmetries, and augmentation budgets remains underexplored. In this paper, we study the ability of a vanilla Transformer to learn various symmetries through finite data augmentation for point cloud datasets. We identify an ordering of increasing <i>learnability</i> across the following symmetry groups: <i>(i)</i> non-angle-preserving symmetries, <i>(ii)</i> angle-preserving symmetries, and <i>(iii)</i> base angle-preserving subgroups, such as translation, rotation, and scale. For the base angle-preserving groups, we further investigate the Transformer's extrapolation behavior and conduct a structural analysis of the trained models, allowing us to identify interpretable mechanisms that induce invariance. Finally, we extend our analysis to equivariant functions and show that the detected mechanisms for approximate invariance can also provide a key building block for learned equivariance.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
--->
-<!--End paper poster -->
 
+  <!-- ============================ MOTIVATION + SYMMETRIES ============================ -->
+  <section class="section" id="symmetries">
+    <div class="container is-max-desktop">
+      <p class="section-eyebrow">Motivation</p>
+      <h2 class="section-heading">Which architectures can efficiently learn which symmetries?</h2>
+      <p class="lead">
+        Data augmentation is increasingly replacing hard-coded equivariance, as in AlphaFold3, usually paired with Transformers.
+        But compute budgets are <i>finite</i>, so a model only sees a few transformed views of each sample and the resulting symmetry is <i>approximate</i>.
+        Can a Transformer learn <b>every</b> symmetry this way, or is it better aligned with some groups than others?
+      </p>
 
-<!--BibTex citation -->
+      <h3 class="subsection-heading">The symmetry groups we study</h3>
+      <div class="group-grid">
+        <div class="group-card group-angle">
+          <div class="group-card-header"><i class="fas fa-drafting-compass"></i> Angle-preserving</div>
+          <ul class="group-list">
+            <li>\(\operatorname{O}(d) = \{\mQ \in \mathbb{R}^{d \times d} : \mQ^\top \mQ = \mI_d\}\)</li>
+            <li>\(\operatorname{SO}(d) = \{\mQ \in \mathbb{R}^{d \times d} : \mQ^\top \mQ = \mI_d,\ \det(\mQ) = 1\}\)</li>
+            <li>\(\operatorname{T}(d) = \{\vw \in \mathbb{R}^d\}\)</li>
+            <li>\(\operatorname{Scale}(d) = \{s \mI_d : s \in \mathbb{R}_{>0}\}\)</li>
+            <li>\(\operatorname{SE}(d) = \operatorname{T}(d) \rtimes \operatorname{SO}(d)\)</li>
+            <li>\(\operatorname{Sim}(d) = \operatorname{T}(d) \rtimes (\operatorname{Scale}(d) \times \operatorname{SO}(d))\)</li>
+          </ul>
+        </div>
+        <div class="group-card group-nonangle">
+          <div class="group-card-header"><i class="fas fa-vector-square"></i> Non-angle-preserving</div>
+          <ul class="group-list">
+            <li>\(\operatorname{SL}(d) = \{\mA \in \mathbb{R}^{d \times d} : \det(\mA) = 1\}\)</li>
+            <li>\(\operatorname{GL}(d) = \{\mA \in \mathbb{R}^{d \times d} : \det(\mA) \neq 0\}\)</li>
+            <li>\(\operatorname{Aff}(d) = \operatorname{T}(d) \rtimes \operatorname{GL}(d)\)</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fig-caption has-text-centered"><b>Table 1.</b> The symmetry groups studied in this work.</p>
+    </div>
+  </section>
+
+  <!-- ============================ LEARNABILITY (§3) ============================ -->
+  <section class="section hero is-light" id="learnability">
+    <div class="container is-max-desktop">
+      <p class="section-eyebrow">Finding 1</p>
+      <h2 class="section-heading">A hierarchy of learnable symmetries</h2>
+      <p class="lead">
+        Is training on more augmented views enough for a Transformer to become invariant to <i>any</i> transformation group?
+      </p>
+
+      <div class="setup-grid">
+        <div class="setup-item">
+          <h4><i class="fas fa-cubes"></i> Model</h4>
+          <p>Vanilla Transformer: 2 blocks, 1 attention head, no positional encodings or masks.</p>
+        </div>
+        <div class="setup-item">
+          <h4><i class="fas fa-database"></i> Data</h4>
+          <p><b>3D Topology</b> (synthetic, labels invariant to every group) and <b>ModelNet10</b>.</p>
+        </div>
+        <div class="setup-item">
+          <h4><i class="fas fa-ruler-combined"></i> Metrics</h4>
+          <p>Test accuracy and a KL-based invariance error \(\frac{1}{NK}\sum_{i,j} \mathrm{KL}\left(\Psi(x_i) \,\Vert\, \Psi(g_j x_i)\right)\).</p>
+        </div>
+      </div>
+
+      <figure class="figure-block">
+        <div class="fig-row">
+          <div class="fig-col" style="--w:0.45">
+            <img src="static/images/figs/topology_samples.png" alt="Samples from different classes of the 3D Topology dataset" loading="lazy" class="zoomable"/>
+            <img src="static/images/figs/pyramid_legend.png" alt="Legend: pyramid of Transformer learnability across symmetry groups" loading="lazy" class="zoomable"/>
+          </div>
+          <div class="fig-col" style="--w:0.5">
+            <div class="fig-grid-2 fig-grid-equal-h">
+              <img src="static/images/figs/topology_acc.png" alt="3D Topology test accuracy vs. number of augmentations" loading="lazy" class="zoomable"/>
+              <img src="static/images/figs/modelnet_acc.png" alt="ModelNet10 test accuracy vs. number of augmentations" loading="lazy" class="zoomable"/>
+              <img src="static/images/figs/topology_inv.png" alt="3D Topology invariance error vs. number of augmentations" loading="lazy" class="zoomable"/>
+              <img src="static/images/figs/modelnet_inv.png" alt="ModelNet10 invariance error vs. number of augmentations" loading="lazy" class="zoomable"/>
+            </div>
+          </div>
+        </div>
+        <figcaption class="fig-caption">
+          <b>Figure 2.</b> (<i>Left</i>) 3D Topology samples and the legend. (<i>Right</i>) Test accuracy (top) and invariance error (bottom), mean &plusmn; std over 5 seeds.
+        </figcaption>
+      </figure>
+
+      <ul class="key-points">
+        <li><b>Angle-preserving groups</b> (SO, O, T, SE, Scale, Sim) reach high accuracy and low invariance error with only a few augmentations.</li>
+        <li><b>Non-angle-preserving groups</b> (Affine, SL, GL) need far larger budgets and still lag behind.</li>
+        <li><b>On ModelNet10</b>, the base groups T and Scale are learned most easily, then SO and O. The compositions SE and Sim are harder: learning each base symmetry does not mean learning their compositions equally well.</li>
+      </ul>
+
+      <div class="finding-box">
+        <div class="finding-title"><i class="fas fa-lightbulb"></i> Finding 1: from easiest to hardest to learn</div>
+        <div class="finding-body">
+          <ol class="finding-list">
+            <li><span class="tier tier-base">base angle-preserving groups</span></li>
+            <li><span class="tier tier-comp">compositional angle-preserving symmetries</span></li>
+            <li><span class="tier tier-non">non-angle-preserving symmetries</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ EXTRAPOLATION (§4) ============================ -->
+  <section class="section" id="extrapolation">
+    <div class="container is-max-desktop">
+      <p class="section-eyebrow">Finding 2</p>
+      <h2 class="section-heading">Invariance beyond the training range</h2>
+      <p class="lead">
+        At test time, transformations can be larger than any seen in training, which matters most for non-compact groups such as translation and scale.
+        We train on small-magnitude augmentations and evaluate on a <b>test set</b> (same range) and a <b>generalization set</b> (a disjoint, larger range).
+        We compare against two permutation-invariant baselines: <b>DeepSets</b>, and <b>PointNet</b>, whose T-nets can canonicalize orientation.
+      </p>
+
+      <figure class="figure-block">
+        <div class="fig-row">
+          <div class="fig-col">
+            <img src="static/images/figs/ood_acc.png" alt="Accuracy of DeepSets, PointNet and Transformer under OOD evaluation" loading="lazy" class="zoomable"/>
+            <img src="static/images/figs/ood_acc_legend.png" alt="Legend: test and generalization set" loading="lazy" class="legend-img"/>
+          </div>
+          <div class="fig-col">
+            <img src="static/images/figs/ood_inv.png" alt="Invariance error of DeepSets, PointNet and Transformer under OOD evaluation" loading="lazy" class="zoomable"/>
+            <img src="static/images/figs/ood_inv_legend.png" alt="Legend: test and generalization set" loading="lazy" class="legend-img legend-sm"/>
+          </div>
+        </div>
+        <img src="static/images/figs/ood_models_legend.png" alt="Legend: DeepSets, PointNet, Transformer" loading="lazy" class="legend-img legend-models"/>
+        <figcaption class="fig-caption">
+          <b>Figure 3.</b> Accuracy (<i>left</i>) and invariance error (<i>right</i>) on base angle-preserving groups under out-of-distribution evaluation.
+        </figcaption>
+      </figure>
+
+      <ul class="key-points">
+        <li><b>Scale</b> is easy for every model, both in and out of distribution.</li>
+        <li><b>DeepSets</b> performs worst; for translation it is close to random guessing.</li>
+        <li><b>Transformers</b> come close behind PointNet on rotations and reflections, without dedicated canonicalization modules.</li>
+        <li><b>For translations</b>, Transformers have much lower invariance error than PointNet and slightly higher generalization accuracy.</li>
+      </ul>
+
+      <div class="finding-box">
+        <div class="finding-title"><i class="fas fa-lightbulb"></i> Finding 2: extrapolation</div>
+        <div class="finding-body">
+          For base angle-preserving symmetries, the Transformer learns invariance that extends beyond the limited augmentation ranges seen during training.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ MECHANISMS (§5) ============================ -->
+  <section class="section hero is-light" id="mechanisms">
+    <div class="container is-max-desktop">
+      <p class="section-eyebrow">Mechanisms</p>
+      <h2 class="section-heading">How does a Transformer become invariant?</h2>
+      <p class="lead">
+        For each base group, we find the mechanism's signature in fully trained Transformers and confirm with ablations that the components involved are enough on their own. All three rely on the parts of a standard block:
+      </p>
+      <div class="equation-card">
+        \[\mY = \mX + \SA(\LN(\mX)), \qquad \mX' = \mY + \operatorname{MLP}(\LN(\mY)), \qquad \SA(\mX) = \underbrace{\operatorname{softmax}\!\left(\mQ\mK^\top/\sqrt{d}\right)}_{\A(\mX)}\mV.\]
+      </div>
+
+      <!-- Tabs -->
+      <div class="mech-tabs" role="tablist">
+        <button class="mech-tab is-active" role="tab" aria-selected="true" aria-controls="mech-rotation" id="tab-rotation" data-target="mech-rotation">
+          <i class="fas fa-sync-alt"></i><span>Rotation &amp; reflection</span>
+        </button>
+        <button class="mech-tab" role="tab" aria-selected="false" aria-controls="mech-translation" id="tab-translation" data-target="mech-translation">
+          <i class="fas fa-arrows-alt"></i><span>Translation</span>
+        </button>
+        <button class="mech-tab" role="tab" aria-selected="false" aria-controls="mech-scale" id="tab-scale" data-target="mech-scale">
+          <i class="fas fa-expand"></i><span>Scale</span>
+        </button>
+      </div>
+
+      <!-- Rotation -->
+      <div class="mech-panel is-active" id="mech-rotation" role="tabpanel" aria-labelledby="tab-rotation">
+        <div class="mech-summary">
+          <span class="mech-label">Mechanism</span>
+          Stable attention over scalar relations
+        </div>
+        <ul class="key-points">
+          <li><b>Idea.</b> By invariant theory, \(\operatorname{O}(d)\)-invariant polynomials can be written in terms of pairwise inner products, i.e., the Gram matrix \(\mX\mX^\top\).</li>
+          <li><b>In attention.</b> The scores \(\mX\mB\mX^\top/\sqrt{d}\) with \(\mB=\mW_Q\mW_K^\top\) are learned inner products. They are exactly invariant when \(\mB = \alpha\mI_d\), but because of the softmax only the score differences within each row need to be preserved.</li>
+          <li><b>Evidence.</b> With 16 rotations per sample on ModelNet10, the attention maps stay nearly unchanged across rotations.</li>
+        </ul>
+        <details class="lemma-box">
+          <summary><i class="fas fa-square-root-alt"></i> Lemma 1: attention is invariant iff the row-wise score differences are</summary>
+          <div class="lemma-body">
+            Let \(\mS_{\mB}(\mX) = \frac{1}{\sqrt d}\mX\mB\mX^\top\) and let \(\mP_n = \mI_n - \frac{1}{n}\vone_n\vone_n^\top\) be the centering matrix. For any \(\mR\in\operatorname{O}(d)\),
+            \[\A(\mX\mR)=\A(\mX) \iff \mX \left(\mR\mB\mR^\top-\mB\right) \mX^\top \mP_n = \mZeros,\]
+            i.e., \(\vx_i^\top\left(\mR\mB\mR^\top-\mB\right) (\vx_j-\vx_k)=0\) for all \(i,j,k\).
+          </div>
+        </details>
+        <figure class="figure-block">
+          <div class="fig-row">
+            <div class="fig-col" style="--w:0.2">
+              <img src="static/images/figs/rot_inv_err.png" alt="Invariance error of attention maps under rotation across the test set" loading="lazy" class="zoomable"/>
+            </div>
+            <div class="fig-col" style="--w:0.75">
+              <img src="static/images/figs/rot_att_maps.png" alt="Attention maps for three samples under different rotation angles" loading="lazy" class="zoomable"/>
+            </div>
+          </div>
+          <figcaption class="fig-caption">
+            <b>Figure 4.</b> Attention maps stay stable under rotation. (<i>Left</i>) Invariance error of \(\A\) over the test set. (<i>Right</i>) First \(8\times8\) attention scores; rows are samples, columns are rotation angles.
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Translation -->
+      <div class="mech-panel" id="mech-translation" role="tabpanel" aria-labelledby="tab-translation">
+        <div class="mech-summary">
+          <span class="mech-label">Mechanism</span>
+          Constructing relative coordinates
+        </div>
+        <ul class="key-points">
+          <li><b>Idea.</b> Subtract a landmark point to get relative coordinates, \(\tilde f(\vx_2-\vx_1,\dots,\vx_n-\vx_1)\), which is universal among translation-invariant functions.</li>
+          <li><b>Evidence.</b> Attention concentrates on a single landmark point, which rules out convolution-like or mean-centering attention. The attention output also points opposite to the residual stream (negative cosine similarity), which is consistent with subtraction.</li>
+          <li><b>Ablation.</b> Residual connections are essential: without them the model loses expressive invariance.</li>
+        </ul>
+        <figure class="figure-block">
+          <div class="fig-row">
+            <div class="fig-col" style="--w:0.4">
+              <img src="static/images/figs/trans_mech.png" alt="Cosine similarity between X and SA(X), and invariance error of attention maps under translation" loading="lazy" class="zoomable"/>
+            </div>
+            <div class="fig-col" style="--w:0.55">
+              <img src="static/images/figs/trans_att_maps.png" alt="Attention maps for three samples under different translations" loading="lazy" class="zoomable"/>
+            </div>
+          </div>
+          <figcaption class="fig-caption">
+            <b>Figure 6.</b> First block, 16 translations per sample. (<i>Left</i>) \(\cos(\mX, \SA(\mX)) < 0\). (<i>Middle</i>) Low attention-map invariance error. (<i>Right</i>) A sample and its translated copies attend to the same landmark point.
+          </figcaption>
+        </figure>
+        <div class="text-fig-row">
+          <div>
+            <details class="lemma-box" open>
+              <summary><i class="fas fa-square-root-alt"></i> Lemma 2: subtracting an invariant average</summary>
+              <div class="lemma-body">
+                If \(\Lambda\) is translation invariant with row-stochastic outputs and \(\mLambda = \Lambda(\mX)\), then \(f(\mX) = g(\mX - \mLambda \mX)\) is translation invariant for any \(g\).
+              </div>
+            </details>
+            <p class="prose">
+              Landmarks and mean-centering are both special cases. The residual connection \(\mX + \SA(\cdot)\) supplies the subtraction that makes the mechanism expressive.
+            </p>
+          </div>
+          <figure class="figure-block figure-side">
+            <img src="static/images/figs/trans_ablation.png" alt="Ablation: residual vs. no-residual attention models on 3D Topology with translations" loading="lazy" class="zoomable"/>
+            <figcaption class="fig-caption">
+              <b>Figure 5.</b> With residuals, the model learns translation invariance (dashed) and solves 3D Topology (solid); without them (<i>No Res.</i>) it cannot.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Scale -->
+      <div class="mech-panel" id="mech-scale" role="tabpanel" aria-labelledby="tab-scale">
+        <div class="mech-summary">
+          <span class="mech-label">Mechanism</span>
+          LayerNorm and residual suppression
+        </div>
+        <ul class="key-points">
+          <li><b>Idea.</b> LayerNorm is scale invariant. If the attention maps are scale invariant too, an attention-only stack scales its output by the same factor, so the argmax prediction does not change.</li>
+          <li><b>Ablation.</b> Two \(\SA(\LN(\mX))\) layers easily become scale invariant.</li>
+          <li><b>In full Transformers</b>, the residual stream breaks invariance. The model compensates by making attention outputs much larger in norm than the residual.</li>
+        </ul>
+        <div class="text-fig-row">
+          <div>
+            <details class="lemma-box" open>
+              <summary><i class="fas fa-square-root-alt"></i> Lemma 3: positive homogeneity</summary>
+              <div class="lemma-body">
+                If \(\A(c\mX)=\A(\mX)\) for some \(c>0\), then \(\SA(c\mX)=c\,\SA(\mX)\). Hence an attention-only stack with stable attention maps satisfies \(\Phi(c\mX)=c\,\Phi(\mX)\), and an argmax over its logits is invariant to \(c\).
+              </div>
+            </details>
+          </div>
+          <figure class="figure-block figure-side">
+            <img src="static/images/figs/scale_ablation.png" alt="Ablation: attention-only model on 3D Topology with scale augmentations" loading="lazy" class="zoomable"/>
+            <figcaption class="fig-caption">
+              <b>Figure 8.</b> \(\SA(\LN(\mX))\) blocks alone learn scale invariance and solve 3D Topology.
+            </figcaption>
+          </figure>
+        </div>
+        <figure class="figure-block">
+          <div class="fig-row">
+            <div class="fig-col" style="--w:0.45">
+              <img src="static/images/figs/scale_mech.png" alt="Norms of attention output vs. residual stream, and invariance error of attention maps under scaling" loading="lazy" class="zoomable"/>
+            </div>
+            <div class="fig-col" style="--w:0.5">
+              <img src="static/images/figs/scale_att_maps.png" alt="Attention maps for three samples under different scalings" loading="lazy" class="zoomable"/>
+            </div>
+          </div>
+          <figcaption class="fig-caption">
+            <b>Figure 7.</b> Second block, 16 scale augmentations. (<i>Left</i>) Attention outputs have larger norms than the residual stream. (<i>Middle, Right</i>) Attention maps are mostly scale invariant.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ EQUIVARIANCE (§6) ============================ -->
+  <section class="section" id="equivariance">
+    <div class="container is-max-desktop">
+      <p class="section-eyebrow">Beyond invariance</p>
+      <h2 class="section-heading">From invariance to equivariance</h2>
+      <p class="lead">
+        Many tasks need outputs that <i>transform with</i> the input, \(\Psi(\rho_\mathcal{X}(g) x) = \rho_\mathcal{Y}(g) \Psi(x)\). Do the invariance mechanisms carry over?
+        On <b>ShapeNet</b>, we predict surface normals (O(3)/SO(3)-equivariant) and part centroids (T(3)/Scale(3)-equivariant), using the same out-of-distribution setting as before.
+      </p>
+
+      <figure class="figure-block">
+        <div class="fig-grid-2 fig-narrow">
+          <img src="static/images/figs/shapenet_loss.png" alt="ShapeNet task losses per symmetry group" loading="lazy" class="zoomable"/>
+          <img src="static/images/figs/shapenet_equiv.png" alt="ShapeNet equivariance errors per symmetry group" loading="lazy" class="zoomable"/>
+        </div>
+        <img src="static/images/figs/shapenet_legend.png" alt="Legend: test and generalization set" loading="lazy" class="legend-img legend-xs"/>
+        <figcaption class="fig-caption">
+          <b>Figure 9.</b> Task loss is low and equivariance error mostly low on ShapeNet, both in and out of distribution. Scale and T use a different task than O and SO.
+        </figcaption>
+      </figure>
+
+      <h3 class="subsection-heading">A potential mechanism for \(\operatorname{O}(3)\)-equivariance</h3>
+      <p class="prose">
+            O(d)-equivariant functions are invariant-weighted sums of their inputs (Villar et al., 2021), the same structure as self-attention. So:
+          </p>
+          <div class="equation-card">
+            \[\underbrace{\A(\mX\mR)=\A(\mX)}_{\text{(i) invariant attention}} \ \wedge\ \underbrace{\mX\mR\mW_V=\mX\mW_V\mR}_{\text{(ii) equivariant values}} \ \Longrightarrow\ \SA(\mX\mR)=\SA(\mX)\mR.\]
+          </div>
+      <div class="text-fig-row">
+        <div>
+          <ul class="key-points">
+            <li><b>(i) holds:</b> the attention maps have low invariance error.</li>
+            <li><b>(ii) holds approximately on the data:</b> \(\mW_V\) is not globally isotropic, but the Gram matrix \(\mV\mV^\top\) is close to invariant along augmentation orbits.</li>
+          </ul>
+        </div>
+        <figure class="figure-block figure-side">
+          <img src="static/images/figs/equiv_mech.png" alt="Invariance error of VV^T and attention maps under O(3) on ShapeNet" loading="lazy" class="zoomable"/>
+          <figcaption class="fig-caption">
+            <b>Figure 10.</b> First layer, 16 O(3) augmentations: values are approximately equivariant (<i>left</i>) and attention is approximately invariant (<i>right</i>).
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="finding-box finding-box-soft">
+        <div class="finding-body">
+          <b>Takeaway:</b> invariant components such as stable attention maps are building blocks for learned equivariance.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CONCLUSIONS ============================ -->
+  <section class="section hero is-light" id="conclusions">
+    <div class="container is-max-desktop">
+      <p class="section-eyebrow">Takeaways</p>
+      <h2 class="section-heading">Conclusions</h2>
+      <ul class="key-points key-points-lg">
+        <li>Transformers learn <b>angle-preserving</b> symmetries more reliably than non-angle-preserving ones, and the <b>base groups</b> more efficiently than their compositions.</li>
+        <li>Each base symmetry is implemented by an <b>interpretable mechanism</b>, and these mechanisms also serve as building blocks for <b>equivariance</b>.</li>
+        <li>Data augmentation is <b>not a uniform substitute</b> for architectural equivariance.</li>
+        <li>The success of Transformer-based soft-equivariant models may partly come from their alignment with base angle-preserving symmetries, which are among the most common in science.</li>
+      </ul>
+      <details class="lemma-box limitations">
+        <summary><i class="fas fa-info-circle"></i> Limitations</summary>
+        <div class="lemma-body">
+          We study small vanilla Transformers on point clouds. Open questions include whether similar mechanisms arise in other data (images, meshes, graphs, molecules), at larger scale, and for more equivariant tasks, as well as testing their causal role through targeted interventions.
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============================ BIBTEX ============================ -->
   <section class="section" id="BibTeX">
     <div class="container is-max-desktop content">
       <div class="bibtex-header">
@@ -429,44 +640,48 @@
           <span class="copy-text">Copy</span>
         </button>
       </div>
-      <pre id="bibtex-code"><code>@misc{santosescriche2026transformerslearnrepresentsymmetries,
-      title={How Do Transformers Learn to Represent Symmetries?}, 
-      author={Eduardo Santos-Escriche and Valerie Engelmayer and Ya-Wei Eileen Lin and Stefanie Jegelka},
-      year={2026},
-      eprint={2610.10305},
-      archivePrefix={arXiv},
-      primaryClass={cs.LG},
-      url={https://arxiv.org/abs/2610.10305}, 
+      <pre id="bibtex-code"><code>@inproceedings{santos-escriche2026how,
+  title={How Do Transformers Learn to Represent Symmetries?},
+  author={Eduardo Santos-Escriche and Valerie Engelmayer and Ya-Wei Eileen Lin and Stefanie Jegelka},
+  booktitle={The Fortieth Annual Conference on Neural Information Processing Systems},
+  year={2026},
+  url={https://openreview.net/forum?id=nBGsp2c8X6}
 }</code></pre>
     </div>
-</section>
-<!--End BibTex citation -->
+  </section>
 
+  </main>
 
   <footer class="footer">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-8">
-        <div class="content">
-
-          <p>
-            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
-            You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. 
-            <br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
-            Commons Attribution-ShareAlike 4.0 International License</a>.
-          </p>
-
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="footer-logos">
+            <a href="https://www.tum.de/" target="_blank" rel="noopener" title="Technical University of Munich">
+              <img src="static/images/logos/tum.svg" alt="Technical University of Munich logo" class="logo-tum">
+            </a>
+            <a href="https://mcml.ai/" target="_blank" rel="noopener" title="Munich Center for Machine Learning">
+              <img src="static/images/logos/mcml.svg" alt="Munich Center for Machine Learning logo" class="logo-mcml">
+            </a>
+          </div>
+          <div class="content">
+            <p>
+              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+              You are free to borrow the source code of this website, we just ask that you link back to this page in the footer.
+              <br> This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+              Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+          </div>
         </div>
       </div>
     </div>
+  </footer>
+
+  <!-- Image lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" aria-label="Close"><i class="fas fa-times"></i></button>
+    <img src="" alt="" id="lightbox-img">
   </div>
-</footer>
 
-<!-- Statcounter tracking code -->
-  
-<!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
-
-    <!-- End of Statcounter Code -->
-
-  </body>
-  </html>
+</body>
+</html>

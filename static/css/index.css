@@ -1,7 +1,7 @@
 /* Modern CSS Variables for consistent theming */
 :root {
-  --primary-color: #2563eb;
-  --primary-hover: #1d4ed8;
+  --primary-color: #0065bd;
+  --primary-hover: #005293;
   --secondary-color: #64748b;
   --accent-color: #0ea5e9;
   --text-primary: #1e293b;
@@ -16,7 +16,7 @@
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
   --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
   --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  --gradient-accent: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --gradient-accent: linear-gradient(135deg, #64a0c8 0%, #0065bd 100%);
   --gradient-subtle: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
   --border-radius: 12px;
   --border-radius-lg: 16px;
@@ -751,3 +751,772 @@ a:focus {
 
 
 
+
+/* =====================================================================
+   Project-specific components
+   ===================================================================== */
+:root {
+  --tum-blue: #0065bd;
+  --tum-dark-blue: #005293;
+  --tum-light-blue: #98c6ea;
+  --angle-color: #2774b9;
+  --composite-color: #03652c;
+  --nonangle-color: #e8620f;
+  --finding-gray: #5b5b5b;
+  --prose-color: #334155;
+}
+
+/* Venue badge */
+.venue-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.95rem;
+  margin-bottom: 1.25rem;
+  border-radius: 999px;
+  background: rgba(0, 101, 189, 0.08);
+  border: 1px solid rgba(0, 101, 189, 0.25);
+  color: var(--tum-blue);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+}
+
+.publication-links {
+  margin-top: 1.5rem;
+}
+
+/* Sticky section nav */
+.toc-nav {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: saturate(180%) blur(8px);
+  -webkit-backdrop-filter: saturate(180%) blur(8px);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.toc-inner {
+  display: flex;
+  justify-content: center;
+  gap: 0.25rem;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0.5rem 1rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.toc-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.toc-nav a {
+  flex: 0 0 auto;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.toc-nav a:hover {
+  color: var(--tum-blue);
+  background: rgba(0, 101, 189, 0.06);
+}
+
+.toc-nav a.is-current {
+  color: #fff;
+  background: var(--tum-blue);
+}
+
+section[id] {
+  scroll-margin-top: 3.5rem;
+}
+
+/* Section headings */
+.section-eyebrow {
+  color: var(--tum-blue);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.section-heading {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+}
+
+.subsection-heading {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 2.5rem 0 1rem;
+}
+
+.prose {
+  color: var(--prose-color);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.prose p {
+  margin-bottom: 1rem;
+}
+
+.prose-lead {
+  color: var(--prose-color);
+  font-size: 1.05rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.research-question {
+  margin: 1.75rem 0;
+  padding: 1.25rem 1.5rem;
+  border-left: 4px solid var(--tum-blue);
+  background: linear-gradient(90deg, rgba(0, 101, 189, 0.07), rgba(0, 101, 189, 0));
+  border-radius: 0 var(--border-radius) var(--border-radius) 0;
+  font-size: 1.3rem;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--tum-dark-blue);
+}
+
+/* Figures */
+.figure-block {
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  padding: 1.5rem;
+  margin: 2rem 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.figure-block img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.figure-hero {
+  margin-top: 0;
+  box-shadow: var(--shadow-lg);
+}
+
+img.zoomable {
+  cursor: zoom-in;
+}
+
+.fig-row {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.fig-col {
+  flex: var(--w, 1) 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.fig-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.legend-img {
+  width: 70% !important;
+  margin: 0.5rem auto 0;
+}
+
+.legend-img.legend-sm {
+  width: 60% !important;
+}
+
+.legend-img.legend-xs {
+  width: 35% !important;
+}
+
+.fig-narrow {
+  max-width: 85%;
+  margin: 0 auto;
+  gap: 1.5rem;
+}
+
+.legend-img.legend-models {
+  width: 55% !important;
+  margin-top: 1rem;
+}
+
+.fig-caption {
+  margin-top: 1rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.fig-caption b {
+  color: var(--text-primary);
+}
+
+/* Text next to a figure (like a wrapfigure) */
+.text-fig-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+  margin: 1.5rem 0;
+}
+
+.text-fig-row > .prose {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.figure-side {
+  flex: 0 0 38%;
+  margin: 0;
+}
+
+/* Contributions */
+.contrib-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+.contrib-card {
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  padding: 1.5rem;
+  transition: var(--transition);
+}
+
+.contrib-card:hover {
+  border-color: var(--tum-light-blue);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.contrib-icon {
+  width: 2.6rem;
+  height: 2.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: rgba(0, 101, 189, 0.1);
+  color: var(--tum-blue);
+  font-size: 1.15rem;
+  margin-bottom: 0.9rem;
+}
+
+.contrib-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.contrib-card p {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+/* Symmetry group cards */
+.group-grid {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 1.25rem;
+}
+
+.group-card {
+  border-radius: var(--border-radius-lg);
+  border: 1px solid var(--border-color);
+  background: #fff;
+  overflow: hidden;
+}
+
+.group-card-header {
+  padding: 0.7rem 1.25rem;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.group-card-header i {
+  margin-right: 0.4rem;
+}
+
+.group-angle .group-card-header {
+  background: linear-gradient(135deg, var(--angle-color), var(--tum-dark-blue));
+}
+
+.group-nonangle .group-card-header {
+  background: linear-gradient(135deg, #f7a35c, var(--nonangle-color));
+}
+
+.group-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.75rem 1.25rem 1rem;
+}
+
+.group-list li {
+  padding: 0.45rem 0;
+  border-bottom: 1px dashed var(--border-color);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.group-list li:last-child {
+  border-bottom: none;
+}
+
+/* Experimental setup */
+.setup-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.setup-item {
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: 1.1rem 1.25rem;
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: var(--prose-color);
+  min-width: 0;
+}
+
+.setup-item h4 {
+  font-weight: 700;
+  color: var(--tum-blue);
+  margin-bottom: 0.4rem;
+}
+
+.setup-item h4 i {
+  margin-right: 0.35rem;
+}
+
+.setup-item .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin: 0.6rem 0;
+}
+
+/* Findings (mirrors the paper's tcolorbox) */
+.finding-box {
+  margin: 2rem 0 0.5rem;
+  border: 1.5px solid var(--finding-gray);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  background: #f4f4f4;
+  box-shadow: var(--shadow-md);
+}
+
+.finding-title {
+  background: var(--finding-gray);
+  color: #fff;
+  font-weight: 700;
+  padding: 0.65rem 1.25rem;
+}
+
+.finding-title i {
+  margin-right: 0.45rem;
+  color: #ffd166;
+}
+
+.finding-body {
+  padding: 1rem 1.25rem;
+  font-size: 1.05rem;
+  color: var(--text-primary);
+}
+
+.finding-box-soft {
+  border-color: var(--tum-light-blue);
+  background: rgba(0, 101, 189, 0.05);
+  box-shadow: none;
+}
+
+.finding-list {
+  margin: 0.75rem 0 0 1.5rem;
+}
+
+.finding-list li {
+  margin: 0.35rem 0;
+}
+
+.tier {
+  display: inline-block;
+  padding: 0.1rem 0.7rem;
+  border-radius: 6px;
+  color: #fff;
+  font-weight: 600;
+}
+
+.tier-base { background: var(--angle-color); }
+.tier-comp { background: var(--composite-color); }
+.tier-non  { background: var(--nonangle-color); }
+
+/* Equations */
+.equation-card {
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: 0.4rem 1rem;
+  margin: 1rem 0 1.25rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Mechanism tabs */
+.mech-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin: 2rem 0 0;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.mech-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  transition: var(--transition);
+}
+
+.mech-tab:hover {
+  color: var(--tum-blue);
+}
+
+.mech-tab.is-active {
+  color: var(--tum-blue);
+  border-bottom-color: var(--tum-blue);
+}
+
+.mech-panel {
+  display: none;
+  padding-top: 1.5rem;
+  animation: fadeIn 0.3s ease;
+}
+
+.mech-panel.is-active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.mech-summary {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.mech-label {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 0.6rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 6px;
+  background: rgba(0, 101, 189, 0.1);
+  color: var(--tum-blue);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Lemma boxes */
+.lemma-box {
+  margin: 1.25rem 0;
+  border-left: 4px solid var(--tum-blue);
+  border-radius: 0 var(--border-radius) var(--border-radius) 0;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.lemma-box summary {
+  cursor: pointer;
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  color: var(--tum-dark-blue);
+  list-style: none;
+}
+
+.lemma-box summary::-webkit-details-marker {
+  display: none;
+}
+
+.lemma-box summary::after {
+  content: '\25BE';
+  float: right;
+  transition: transform 0.2s ease;
+}
+
+.lemma-box:not([open]) summary::after {
+  transform: rotate(-90deg);
+}
+
+.lemma-box summary i {
+  margin-right: 0.45rem;
+}
+
+.lemma-body {
+  padding: 0 1.25rem 1rem;
+  color: var(--prose-color);
+  line-height: 1.75;
+  font-style: italic;
+}
+
+.lemma-body .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  font-style: normal;
+}
+
+.limitations {
+  border-left-color: var(--text-light);
+}
+
+.limitations summary {
+  color: var(--text-secondary);
+}
+
+.limitations .lemma-body {
+  font-style: normal;
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: rgba(15, 23, 42, 0.85);
+  cursor: zoom-out;
+}
+
+.lightbox.is-open {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: 100%;
+  background: #fff;
+  border-radius: var(--border-radius);
+  padding: 1rem;
+  box-shadow: var(--shadow-xl);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+/* Responsive */
+@media screen and (max-width: 900px) {
+  .setup-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .section-heading {
+    font-size: 1.6rem;
+  }
+
+  .research-question {
+    font-size: 1.1rem;
+  }
+
+  .toc-inner {
+    justify-content: flex-start;
+  }
+
+  .fig-row,
+  .text-fig-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .fig-col {
+    flex: none;
+    width: 100%;
+  }
+
+  .figure-side {
+    flex: none;
+    width: 100%;
+  }
+
+  .figure-block {
+    padding: 1rem;
+  }
+
+  .fig-narrow {
+    max-width: 100%;
+  }
+
+  .contrib-grid,
+  .group-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .legend-img,
+  .legend-img.legend-sm,
+  .legend-img.legend-xs,
+  .legend-img.legend-models {
+    width: 90% !important;
+  }
+
+  .mech-tabs {
+    gap: 0;
+  }
+
+  .mech-tab {
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 0.6rem 0.4rem;
+    font-size: 0.8rem;
+    text-align: center;
+  }
+
+  .mech-summary {
+    font-size: 1.2rem;
+  }
+}
+
+/* Keep wide display math from forcing horizontal page scroll */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.2rem 0;
+}
+
+/* Streamlined text blocks */
+.lead {
+  font-size: 1.12rem;
+  line-height: 1.7;
+  color: var(--prose-color);
+  margin-bottom: 1.5rem;
+  max-width: 52rem;
+}
+
+.key-points {
+  list-style: none;
+  margin: 1.25rem 0;
+  padding: 0;
+}
+
+.key-points li {
+  position: relative;
+  padding: 0.45rem 0 0.45rem 1.75rem;
+  color: var(--prose-color);
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+.key-points li::before {
+  content: '';
+  position: absolute;
+  left: 0.2rem;
+  top: 1.05rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--tum-blue);
+}
+
+.key-points-lg li {
+  font-size: 1.08rem;
+}
+
+.text-fig-row > div:first-child {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Fig. 2: column widths proportional to image aspect ratios
+   (3D Topology 1977x2223, ModelNet10 1973x2472) so all panels share one height */
+.fig-grid-equal-h {
+  grid-template-columns: 0.889fr 0.798fr;
+  align-items: end;
+}
+
+/* Affiliation logos in the footer */
+.footer-logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.footer-logos a {
+  display: inline-flex;
+  opacity: 0.85;
+  transition: var(--transition);
+}
+
+.footer-logos a::after {
+  display: none;
+}
+
+.footer-logos a:hover {
+  opacity: 1;
+}
+
+.footer-logos .logo-tum {
+  height: 36px;
+  width: auto;
+}
+
+.footer-logos .logo-mcml {
+  height: 22px;
+  width: auto;
+}

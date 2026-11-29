@@ -90,53 +90,110 @@ window.addEventListener('scroll', function() {
     }
 });
 
-// Video carousel autoplay when in view
-function setupVideoCarouselAutoplay() {
-    const carouselVideos = document.querySelectorAll('.results-carousel video');
-    
-    if (carouselVideos.length === 0) return;
-    
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            const video = entry.target;
-            if (entry.isIntersecting) {
-                // Video is in view, play it
-                video.play().catch(e => {
-                    // Autoplay failed, probably due to browser policy
-                    console.log('Autoplay prevented:', e);
-                });
-            } else {
-                // Video is out of view, pause it
-                video.pause();
-            }
+// Mechanism tabs
+function setupMechanismTabs() {
+    const tabs = document.querySelectorAll('.mech-tab');
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            tabs.forEach(t => {
+                t.classList.remove('is-active');
+                t.setAttribute('aria-selected', 'false');
+                const panel = document.getElementById(t.dataset.target);
+                if (panel) panel.classList.remove('is-active');
+            });
+            tab.classList.add('is-active');
+            tab.setAttribute('aria-selected', 'true');
+            const panel = document.getElementById(tab.dataset.target);
+            if (panel) panel.classList.add('is-active');
         });
-    }, {
-        threshold: 0.5 // Trigger when 50% of the video is visible
-    });
-    
-    carouselVideos.forEach(video => {
-        observer.observe(video);
     });
 }
 
-$(document).ready(function() {
-    // Check for click events on the navbar burger icon
+// Click-to-zoom lightbox for figures
+function setupLightbox() {
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    if (!lightbox || !lightboxImg) return;
 
-    var options = {
-		slidesToScroll: 1,
-		slidesToShow: 1,
-		loop: true,
-		infinite: true,
-		autoplay: true,
-		autoplaySpeed: 5000,
-    }
+    const close = () => {
+        lightbox.classList.remove('is-open');
+        lightbox.setAttribute('aria-hidden', 'true');
+    };
 
-	// Initialize all div with carousel class
-    var carousels = bulmaCarousel.attach('.carousel', options);
-	
-    bulmaSlider.attach();
-    
-    // Setup video autoplay for carousel
-    setupVideoCarouselAutoplay();
+    document.querySelectorAll('img.zoomable').forEach(img => {
+        img.addEventListener('click', () => {
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+            lightbox.classList.add('is-open');
+            lightbox.setAttribute('aria-hidden', 'false');
+        });
+    });
 
-})
+    lightbox.addEventListener('click', close);
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') close();
+    });
+}
+
+// Render LaTeX with KaTeX (macros mirror the paper's math_commands.tex)
+function renderMath() {
+    if (typeof renderMathInElement !== 'function') return;
+    renderMathInElement(document.body, {
+        delimiters: [
+            { left: '\\[', right: '\\]', display: true },
+            { left: '\\(', right: '\\)', display: false }
+        ],
+        macros: {
+            '\\mA': '\\boldsymbol{A}',
+            '\\mB': '\\boldsymbol{B}',
+            '\\mG': '\\boldsymbol{G}',
+            '\\mI': '\\boldsymbol{I}',
+            '\\mK': '\\boldsymbol{K}',
+            '\\mP': '\\boldsymbol{P}',
+            '\\mQ': '\\boldsymbol{Q}',
+            '\\mR': '\\boldsymbol{R}',
+            '\\mS': '\\boldsymbol{S}',
+            '\\mV': '\\boldsymbol{V}',
+            '\\mW': '\\boldsymbol{W}',
+            '\\mX': '\\boldsymbol{X}',
+            '\\mY': '\\boldsymbol{Y}',
+            '\\mLambda': '\\boldsymbol{\\Lambda}',
+            '\\mZeros': '\\boldsymbol{0}',
+            '\\vone': '\\boldsymbol{1}',
+            '\\vv': '\\boldsymbol{v}',
+            '\\vw': '\\boldsymbol{w}',
+            '\\vx': '\\boldsymbol{x}',
+            '\\A': '\\operatorname{A}',
+            '\\SA': '\\operatorname{SA}',
+            '\\LN': '\\operatorname{LN}'
+        },
+        throwOnError: false
+    });
+}
+
+// Highlight the current section in the sticky nav
+function setupTocHighlight() {
+    const links = Array.from(document.querySelectorAll('.toc-nav a'));
+    const sections = links
+        .map(a => document.querySelector(a.getAttribute('href')))
+        .filter(Boolean);
+    if (!sections.length || !('IntersectionObserver' in window)) return;
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const id = '#' + entry.target.id;
+                links.forEach(a => a.classList.toggle('is-current', a.getAttribute('href') === id));
+            }
+        });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+
+    sections.forEach(s => observer.observe(s));
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    setupMechanismTabs();
+    setupLightbox();
+    setupTocHighlight();
+    renderMath();
+});
