@@ -63,7 +63,7 @@
 
   <!-- Critical CSS -->
   <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/index.css?v=2">
 
   <!-- Non-critical CSS -->
   <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -83,7 +83,7 @@
 
   <!-- Scripts -->
   <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script defer src="static/js/index.js"></script>
+  <script defer src="static/js/index.js?v=2"></script>
 
   <!-- Structured Data for Academic Papers -->
   <script type="application/ld+json">
@@ -419,8 +419,10 @@
       <p class="lead">
         For each base group, we find the mechanism's signature in fully trained Transformers and confirm with ablations that the components involved are enough on their own. All three rely on the parts of a standard block:
       </p>
-      <div class="equation-card">
-        \[\mY = \mX + \SA(\LN(\mX)), \qquad \mX' = \mY + \operatorname{MLP}(\LN(\mY)), \qquad \SA(\mX) = \underbrace{\operatorname{softmax}\!\left(\mQ\mK^\top/\sqrt{d}\right)}_{\A(\mX)}\mV.\]
+      <div class="equation-card eq-wrap">
+        <span>\(\displaystyle \mY = \mX + \SA(\LN(\mX)),\)</span>
+        <span>\(\displaystyle \mX' = \mY + \operatorname{MLP}(\LN(\mY)),\)</span>
+        <span>\(\displaystyle \SA(\mX) = \underbrace{\operatorname{softmax}\!\left(\mQ\mK^\top/\sqrt{d}\right)}_{\A(\mX)}\mV.\)</span>
       </div>
 
       <!-- Tabs -->
@@ -458,7 +460,7 @@
         <figure class="figure-block">
           <div class="fig-row">
             <div class="fig-col" style="--w:0.2">
-              <img src="static/images/figs/rot_inv_err.png" alt="Invariance error of attention maps under rotation across the test set" loading="lazy" class="zoomable"/>
+              <img src="static/images/figs/rot_inv_err.png" alt="Invariance error of attention maps under rotation across the test set" loading="lazy" class="zoomable narrow-on-mobile"/>
             </div>
             <div class="fig-col" style="--w:0.75">
               <img src="static/images/figs/rot_att_maps.png" alt="Attention maps for three samples under different rotation angles" loading="lazy" class="zoomable"/>
@@ -584,8 +586,10 @@
       <p class="prose">
             O(d)-equivariant functions are invariant-weighted sums of their inputs (Villar et al., 2021), the same structure as self-attention. So:
           </p>
-          <div class="equation-card">
-            \[\underbrace{\A(\mX\mR)=\A(\mX)}_{\text{(i) invariant attention}} \ \wedge\ \underbrace{\mX\mR\mW_V=\mX\mW_V\mR}_{\text{(ii) equivariant values}} \ \Longrightarrow\ \SA(\mX\mR)=\SA(\mX)\mR.\]
+          <div class="equation-card eq-wrap">
+            <span>\(\displaystyle \underbrace{\A(\mX\mR)=\A(\mX)}_{\text{(i) invariant attention}}\ \wedge\)</span>
+            <span>\(\displaystyle \underbrace{\mX\mR\mW_V=\mX\mW_V\mR}_{\text{(ii) equivariant values}}\)</span>
+            <span>\(\displaystyle \Longrightarrow\ \SA(\mX\mR)=\SA(\mX)\mR.\)</span>
           </div>
       <div class="text-fig-row">
         <div>

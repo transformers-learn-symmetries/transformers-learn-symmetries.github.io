@@ -1520,3 +1520,79 @@ img.zoomable {
   height: 22px;
   width: auto;
 }
+
+/* Bulma's .hero is a flex column and its .container has `margin: 0 auto`.
+   Auto cross-axis margins disable stretching, so the container sizes to its
+   content and can't get narrower than its widest unbreakable child (e.g. a
+   long display equation), pushing the section off-screen on phones.
+   An explicit width keeps it at the viewport width (max-width still applies),
+   so wide content scrolls inside its own box instead. */
+.hero > .container {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Phones: keep the two floating buttons apart.
+   "More Works" goes bottom-left, "scroll to top" stays bottom-right. */
+@media screen and (max-width: 768px) {
+  .more-works-container {
+    top: auto;
+    bottom: 1.5rem;
+    left: 1rem;
+    right: auto;
+  }
+
+  .more-works-dropdown {
+    left: 0;
+    right: auto;
+    width: calc(100vw - 2rem);
+    max-width: none;
+  }
+
+  .scroll-to-top {
+    bottom: 1.5rem;
+    right: 1rem;
+    width: 44px;
+    height: 44px;
+    font-size: 1rem;
+  }
+}
+
+/* Multi-part equations: pieces sit on one line when there is room and
+   wrap onto separate lines on narrow screens */
+.equation-card.eq-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  column-gap: 2rem;
+  row-gap: 0.5rem;
+  padding: 0.9rem 1rem;
+  font-size: 1.1rem;
+}
+
+.equation-card.eq-wrap > span {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+@media screen and (max-width: 768px) {
+  .equation-card.eq-wrap {
+    justify-content: flex-start;
+    font-size: 1rem;
+  }
+
+  /* Tall, narrow panels (e.g. Fig. 4 box plot) shouldn't fill the full width when stacked */
+  img.narrow-on-mobile {
+    max-width: 45%;
+    margin: 0 auto;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  /* Stack the two ShapeNet panels (Fig. 9) so their small labels stay legible */
+  .fig-grid-2.fig-narrow {
+    grid-template-columns: 1fr;
+  }
+}
