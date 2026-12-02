@@ -1564,7 +1564,8 @@ img.zoomable {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  align-items: flex-start;
+  /* align the formulas on their baselines so standalone operators (\wedge, \Longrightarrow) sit on the same line as their neighbours */
+  align-items: baseline;
   column-gap: 2rem;
   row-gap: 0.5rem;
   padding: 0.9rem 1rem;
@@ -1581,6 +1582,11 @@ img.zoomable {
   .equation-card.eq-wrap {
     justify-content: flex-start;
     font-size: 1rem;
+  }
+
+  /* when stacked, keep operators close to the line they end */
+  .equation-card.eq-wrap > .eq-op {
+    margin-left: -1.25rem;
   }
 
   /* Tall, narrow panels (e.g. Fig. 4 box plot) shouldn't fill the full width when stacked */

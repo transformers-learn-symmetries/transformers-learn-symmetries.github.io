@@ -63,7 +63,7 @@
 
   <!-- Critical CSS -->
   <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/index.css?v=6">
+  <link rel="stylesheet" href="static/css/index.css?v=7">
 
   <!-- Non-critical CSS -->
   <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -724,9 +724,11 @@
             O(d)-equivariant functions are invariant-weighted sums of their inputs (Villar et al., 2021), the same structure as self-attention. So:
           </p>
           <div class="equation-card eq-wrap">
-            <span>\(\displaystyle \underbrace{\A(\mX\mR)=\A(\mX)}_{\text{(i) invariant attention}}\ \wedge\)</span>
+            <span>\(\displaystyle \underbrace{\A(\mX\mR)=\A(\mX)}_{\text{(i) invariant attention}}\)</span>
+            <span class="eq-op">\(\wedge\)</span>
             <span>\(\displaystyle \underbrace{\mX\mR\mW_V=\mX\mW_V\mR}_{\text{(ii) equivariant values}}\)</span>
-            <span>\(\displaystyle \Longrightarrow\ \SA(\mX\mR)=\SA(\mX)\mR.\)</span>
+            <span class="eq-op">\(\Longrightarrow\)</span>
+            <span>\(\displaystyle \SA(\mX\mR)=\SA(\mX)\mR.\)</span>
           </div>
       <div class="text-fig-row">
         <div>
@@ -758,7 +760,7 @@
       <h2 class="section-heading">Conclusions</h2>
       <ul class="key-points key-points-lg">
         <li>Transformers learn <b>angle-preserving</b> symmetries more reliably than non-angle-preserving ones, and the <b>base groups</b> more efficiently than their compositions.</li>
-        <li>Each base symmetry is implemented by an <b>interpretable mechanism</b>, and these mechanisms also serve as building blocks for <b>equivariance</b>.</li>
+        <li>Each base symmetry is implemented by <b>interpretable mechanisms</b>, and these mechanisms can also serve as building blocks for <b>equivariance</b>.</li>
         <li>Data augmentation is <b>not a uniform substitute</b> for architectural equivariance.</li>
         <li>The success of Transformer-based soft-equivariant models may partly come from their alignment with base angle-preserving symmetries, which are among the most common in science.</li>
       </ul>
