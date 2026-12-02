@@ -327,7 +327,8 @@
     if (!rect.width) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = Math.round(rect.width * dpr);
-    if (v.cv.width !== w) { v.cv.width = w; v.cv.height = w; }
+    // check both: a canvas starts at 300x150, so a target width of exactly 300 must still fix the height
+    if (v.cv.width !== w || v.cv.height !== w) { v.cv.width = w; v.cv.height = w; }
     v.w = w; v.dpr = w / rect.width;
   }
 
