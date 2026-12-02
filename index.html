@@ -63,7 +63,7 @@
 
   <!-- Critical CSS -->
   <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/index.css?v=2">
+  <link rel="stylesheet" href="static/css/index.css?v=6">
 
   <!-- Non-critical CSS -->
   <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -84,6 +84,7 @@
   <!-- Scripts -->
   <script defer src="static/js/fontawesome.all.min.js"></script>
   <script defer src="static/js/index.js?v=2"></script>
+  <script defer src="static/js/symmetry-playground.js?v=6"></script>
 
   <!-- Structured Data for Academic Papers -->
   <script type="application/ld+json">
@@ -278,7 +279,61 @@
         Can a Transformer learn <b>every</b> symmetry this way, or is it better aligned with some groups than others?
       </p>
 
-      <h3 class="subsection-heading">The symmetry groups we study</h3>
+      <h3 class="subsection-heading">Symmetry playground: exploring the groups we study</h3>
+      <p class="prose">
+        Pick a shape from our synthetic <b>3D Topology</b> dataset and explore the effect of the different symmetry groups. Random elements of the selected group transform the shape, the transformed copies go to a vanilla Transformer, and the output shows how well it learns that symmetry, i.e., (1) how accurate it is, and (2) how stable its predictions are under the transformations.
+      </p>
+
+      <!-- Symmetry playground (static/js/symmetry-playground.js) -->
+      <div class="sym-play" id="sym-play">
+        <div class="sp-controls">
+          <div class="sp-control">
+            <div class="sp-step">Input shape</div>
+            <div class="sp-chips sp-shape-chips" role="group" aria-label="Input shape">
+              <button type="button" class="sp-chip sp-shape-chip is-active" data-shape="0" aria-pressed="true" style="--g:#0072b2"><canvas class="sp-icon" aria-hidden="true"></canvas>Sphere</button>
+              <button type="button" class="sp-chip sp-shape-chip" data-shape="1" aria-pressed="false" style="--g:#d55e00"><canvas class="sp-icon" aria-hidden="true"></canvas>Torus</button>
+              <button type="button" class="sp-chip sp-shape-chip" data-shape="2" aria-pressed="false" style="--g:#009e73"><canvas class="sp-icon" aria-hidden="true"></canvas>Double torus</button>
+              <button type="button" class="sp-chip sp-shape-chip" data-shape="3" aria-pressed="false" style="--g:#cc79a7"><canvas class="sp-icon" aria-hidden="true"></canvas>Two spheres</button>
+              <button type="button" class="sp-chip sp-shape-chip" data-shape="4" aria-pressed="false" style="--g:#e69f00"><canvas class="sp-icon" aria-hidden="true"></canvas>Linked tori</button>
+            </div>
+          </div>
+          <div class="sp-control">
+            <div class="sp-step">
+              Symmetry group
+              <button type="button" class="sp-info-btn" aria-expanded="false" aria-controls="sp-info" title="Show the group definitions (Table 1)">
+                <span aria-hidden="true">?</span><span class="is-sr-only">Show the group definitions</span>
+              </button>
+            </div>
+            <div class="sp-tiers">
+              <div class="sp-tier" style="--tier:#2774b9">
+                <span class="sp-tier-name">Base angle-preserving</span>
+                <div class="sp-chips" role="group" aria-label="Base angle-preserving groups">
+                  <button type="button" class="sp-chip sp-group-chip" data-group="SO" aria-pressed="false" style="--g:#0b4d92"><span class="sp-dot"></span>SO(3)</button>
+                  <button type="button" class="sp-chip sp-group-chip" data-group="O" aria-pressed="false" style="--g:#2878b8"><span class="sp-dot"></span>O(3)</button>
+                  <button type="button" class="sp-chip sp-group-chip" data-group="T" aria-pressed="false" style="--g:#57a0d0"><span class="sp-dot"></span>T(3)</button>
+                  <button type="button" class="sp-chip sp-group-chip" data-group="Scale" aria-pressed="false" style="--g:#97c3e0;--g-ink:#0f2f4d"><span class="sp-dot"></span>Scale(3)</button>
+                </div>
+              </div>
+              <div class="sp-tier" style="--tier:#03652c">
+                <span class="sp-tier-name">Composite angle-preserving</span>
+                <div class="sp-chips" role="group" aria-label="Composite angle-preserving groups">
+                  <button type="button" class="sp-chip sp-group-chip" data-group="SE" aria-pressed="false" style="--g:#98d494;--g-ink:#0f3d1c"><span class="sp-dot"></span>SE(3)</button>
+                  <button type="button" class="sp-chip sp-group-chip" data-group="Sim" aria-pressed="false" style="--g:#03652c"><span class="sp-dot"></span>Sim(3)</button>
+                </div>
+              </div>
+              <div class="sp-tier" style="--tier:#e8620f">
+                <span class="sp-tier-name">Non-angle-preserving</span>
+                <div class="sp-chips" role="group" aria-label="Non-angle-preserving groups">
+                  <button type="button" class="sp-chip sp-group-chip" data-group="SL" aria-pressed="false" style="--g:#fca45f;--g-ink:#4a1d00"><span class="sp-dot"></span>SL(3)</button>
+                  <button type="button" class="sp-chip sp-group-chip" data-group="GL" aria-pressed="false" style="--g:#ea620f"><span class="sp-dot"></span>GL(3)</button>
+                  <button type="button" class="sp-chip sp-group-chip" data-group="Aff" aria-pressed="false" style="--g:#a03404"><span class="sp-dot"></span>Aff(3)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sp-info" id="sp-info" hidden>
       <div class="group-grid">
         <div class="group-card group-angle">
           <div class="group-card-header"><i class="fas fa-drafting-compass"></i> Angle-preserving</div>
@@ -301,6 +356,88 @@
         </div>
       </div>
       <p class="fig-caption has-text-centered"><b>Table 1.</b> The symmetry groups studied in this work.</p>
+        </div>
+
+        <div class="sp-stage">
+          <figure class="sp-node sp-input">
+            <canvas class="sp-canvas" id="sp-cv-input" role="img" aria-label="Input point cloud"></canvas>
+            <figcaption class="sp-node-cap">Input</figcaption>
+          </figure>
+          <div class="sp-arrow sp-arrow-g" aria-hidden="true"><span class="sp-arrow-label" id="sp-g-label">g &isin; G</span><i></i><i></i><i></i></div>
+          <figure class="sp-node sp-views">
+            <div class="sp-views-grid">
+              <canvas class="sp-canvas sp-view" role="img" aria-label="Transformed input 1"></canvas>
+              <canvas class="sp-canvas sp-view" role="img" aria-label="Transformed input 2"></canvas>
+              <canvas class="sp-canvas sp-view" role="img" aria-label="Transformed input 3"></canvas>
+              <canvas class="sp-canvas sp-view" role="img" aria-label="Transformed input 4"></canvas>
+            </div>
+            <figcaption class="sp-node-cap">Transformed inputs</figcaption>
+          </figure>
+          <div class="sp-arrow" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="sp-node sp-model">
+            <div class="sp-model-box">Vanilla<br>Transformer</div>
+            <span class="sp-node-cap" aria-hidden="true">&nbsp;</span>
+          </div>
+          <div class="sp-arrow" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="sp-node sp-output">
+            <div class="sp-out-card">
+              <div class="sp-metric">
+                <span class="sp-out-label">Test accuracy <span class="sp-dir" title="higher is better">&uarr;</span></span>
+                <span class="sp-out-bar"><span id="sp-acc-bar"></span></span>
+              </div>
+              <div class="sp-metric">
+                <span class="sp-out-label">Invariance error <span class="sp-dir" title="lower is better">&darr;</span></span>
+                <span class="sp-out-bar"><span id="sp-inv-bar"></span></span>
+              </div>
+            </div>
+            <span class="sp-node-cap">Output</span>
+          </div>
+        </div>
+        <p class="sp-desc" id="sp-desc">Pick a symmetry group to transform the input. The solid box moves with the shape; the dashed box marks where it started.</p>
+
+        <details class="sp-rank">
+          <summary class="sp-rank-summary">
+            <span class="sp-rank-title">Learnability ranking</span>
+            <span class="sp-rank-sub">schematic summary of Fig.&nbsp;2</span>
+          </summary>
+          <div class="sp-rank-body">
+            <div class="sp-rank-row sp-rank-colheads" aria-hidden="true">
+              <span></span>
+              <span>Test accuracy <span class="sp-dir">&uarr;</span></span>
+              <span>Invariance error <span class="sp-dir">&darr;</span></span>
+            </div>
+<!-- Bar widths are schematic; keep in sync with LEVELS in static/js/symmetry-playground.js -->
+            <div class="sp-rank-row" data-rank-tier="base" style="--tier:#2774b9">
+              <div class="sp-rank-tier">
+                <span class="sp-rank-tier-name">Base angle-preserving</span>
+                <span class="sp-rank-groups"><span class="sp-rank-group" data-rank-group="SO" style="--g:#0b4d92"><span class="sp-dot"></span>SO(3)</span><span class="sp-rank-group" data-rank-group="O" style="--g:#2878b8"><span class="sp-dot"></span>O(3)</span><span class="sp-rank-group" data-rank-group="T" style="--g:#57a0d0"><span class="sp-dot"></span>T(3)</span><span class="sp-rank-group" data-rank-group="Scale" style="--g:#97c3e0"><span class="sp-dot"></span>Scale(3)</span></span>
+              </div>
+              <span class="sp-rank-bar" role="img" aria-label="Test accuracy: highest"><span style="width:95%"></span></span>
+              <span class="sp-rank-bar" role="img" aria-label="Invariance error: lowest"><span style="width:12%"></span></span>
+            </div>
+            <div class="sp-rank-row" data-rank-tier="comp" style="--tier:#03652c">
+              <div class="sp-rank-tier">
+                <span class="sp-rank-tier-name">Composite angle-preserving</span>
+                <span class="sp-rank-groups"><span class="sp-rank-group" data-rank-group="SE" style="--g:#98d494"><span class="sp-dot"></span>SE(3)</span><span class="sp-rank-group" data-rank-group="Sim" style="--g:#03652c"><span class="sp-dot"></span>Sim(3)</span></span>
+              </div>
+              <span class="sp-rank-bar" role="img" aria-label="Test accuracy: intermediate"><span style="width:68%"></span></span>
+              <span class="sp-rank-bar" role="img" aria-label="Invariance error: intermediate"><span style="width:45%"></span></span>
+            </div>
+            <div class="sp-rank-row" data-rank-tier="non" style="--tier:#e8620f">
+              <div class="sp-rank-tier">
+                <span class="sp-rank-tier-name">Non-angle-preserving</span>
+                <span class="sp-rank-groups"><span class="sp-rank-group" data-rank-group="SL" style="--g:#fca45f"><span class="sp-dot"></span>SL(3)</span><span class="sp-rank-group" data-rank-group="GL" style="--g:#ea620f"><span class="sp-dot"></span>GL(3)</span><span class="sp-rank-group" data-rank-group="Aff" style="--g:#a03404"><span class="sp-dot"></span>Aff(3)</span></span>
+              </div>
+              <span class="sp-rank-bar" role="img" aria-label="Test accuracy: lowest"><span style="width:38%"></span></span>
+              <span class="sp-rank-bar" role="img" aria-label="Invariance error: highest"><span style="width:85%"></span></span>
+            </div>
+          </div>
+        </details>
+        <p class="sp-note">
+          The output bars are schematic: they illustrate the learnability ordering of Finding&nbsp;1 (Fig.&nbsp;2), not measured values.
+          The invariance error compares the predictions on an input and on its transformed copies. The transformations above use the same Lie-algebra parametrization as in training, with smaller magnitudes so that they fit on screen.
+        </p>
+      </div>
     </div>
   </section>
 
